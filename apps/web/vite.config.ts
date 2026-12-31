@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, type Plugin } from 'vite';
 
+// Rutas relativas a sw.js, para que funcionen también bajo una subcarpeta.
 const STATIC_FILES = [
-  '/',
-  '/manifest.webmanifest',
-  '/icons/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/favicon.png',
+  './',
+  'manifest.webmanifest',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/favicon.png',
 ];
 
 /** Genera sw.js con la lista de archivos de esta compilación. */
@@ -21,7 +22,6 @@ function serviceWorker(): Plugin {
       const assets = Object.keys(bundle)
         // Solo woff2 de las fuentes: es el formato que usan los navegadores actuales.
         .filter((name) => /\.(js|css|woff2)$/.test(name))
-        .map((name) => `/${name}`)
         .sort();
       const files = [...STATIC_FILES, ...assets];
       const template = readFileSync(new URL('./sw.js', import.meta.url), 'utf8');
@@ -41,6 +41,8 @@ function serviceWorker(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages publica bajo /<repositorio>/.
+  base: `${(process.env.BASE_PATH ?? '').replace(/\/$/, '')}/`,
   plugins: [svelte(), serviceWorker()],
   server: {
     port: 5173,

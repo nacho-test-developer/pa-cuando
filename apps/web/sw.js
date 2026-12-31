@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
 
   // La página va primero a la red para recibir las versiones nuevas.
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('/')));
+    event.respondWith(fetch(request).catch(() => caches.match('./')));
     return;
   }
   event.respondWith(caches.match(request).then((cached) => cached ?? fetch(request)));

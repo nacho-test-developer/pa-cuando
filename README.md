@@ -64,6 +64,20 @@ Para publicarla con HTTPS, pon la API detrás de un proxy con certificado y defi
 
 El diseño base de los iconos es `apps/web/public/icons/icon.svg`. Los PNG de `icons/`, `splash/` y `screenshots/` son archivos generados a partir de él y de la app: si cambia el diseño, hay que volver a exportarlos.
 
+## Demo en GitHub Pages
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica una demo en `https://nacho-test-developer.github.io/pa-cuando/` con cada push a `main` (o a mano desde la pestaña Actions). En el repositorio hay que elegir una vez **Settings → Pages → Source: GitHub Actions**.
+
+Pages solo sirve archivos estáticos, así que la demo **no usa la API ni SQLite**: las mismas reglas de `packages/domain` corren en el navegador y los datos se guardan en `localStorage`. Cada dispositivo tiene sus propios datos y no se comparten votos, gastos ni chat. Para probar varios usuarios, cierra sesión y entra con otro. Para usarla en grupo hace falta alojar la API.
+
+Para compilarla en local:
+
+```bash
+VITE_DEMO=true BASE_PATH=/pa-cuando npm run build
+```
+
+Esto reemplaza `apps/web/dist`; vuelve a ejecutar `npm run build` antes de `npm start`.
+
 ## Interfaz
 
 El inicio separa **Agenda** (próxima juntada, votos pendientes y cuentas por cerrar) de **Historial** (juntadas y votaciones terminadas). El botón flotante crea una propuesta.

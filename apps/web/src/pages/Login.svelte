@@ -3,7 +3,7 @@
   import type { User } from '@pa-cuando/domain';
   import Avatar from '../components/Avatar.svelte';
   import InstallButton from '../components/InstallButton.svelte';
-  import { api, errorMessage, session } from '../lib/api.svelte.ts';
+  import { api, errorMessage, isDemo, session } from '../lib/api.svelte.ts';
 
   const demoUsers = ['Jose', 'Kiri', 'Tincho'];
 
@@ -87,6 +87,8 @@
     {/each}
   </Block>
   <BlockFooter class="text-align-center">
-    Demo local: jose, kiri o tincho @demo.local, contraseña 123.<br />No apta para producción.
+    Demo local: jose, kiri o tincho @demo.local, contraseña 123.<br />{isDemo
+      ? 'Los datos se guardan solo en este navegador.'
+      : 'No apta para producción.'}
   </BlockFooter>
 </Page>
