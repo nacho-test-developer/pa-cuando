@@ -16,7 +16,9 @@
     darkMode: 'auto',
     colors: { primary: '#6c4dd6' },
     // En desarrollo no se registra para no servir archivos viejos.
-    serviceWorker: import.meta.env.PROD ? { path: '/sw.js', scope: '/' } : {},
+    serviceWorker: import.meta.env.PROD
+      ? { path: `${import.meta.env.BASE_URL}sw.js`, scope: import.meta.env.BASE_URL }
+      : {},
     routes: [
       { path: '/', component: Home },
       { path: '/groups/:groupId/new', component: NewProposal },
@@ -57,7 +59,13 @@
       <Status loading={!connectionError} error={connectionError} onRetry={start} />
     </Page>
   {:else if session.user}
-    <View main url="/" browserHistory browserHistorySeparator="#!" />
+    <View
+      main
+      url="/"
+      browserHistory
+      browserHistorySeparator="#!"
+      browserHistoryRoot={import.meta.env.BASE_URL}
+    />
   {:else}
     <Login />
   {/if}

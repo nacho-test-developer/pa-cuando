@@ -1,25 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import type { Role, Store } from '@pa-cuando/domain';
-
-export const DEMO_PASSWORD = '123';
-
-const DEMO_USERS = [
-  { email: 'jose@demo.local', displayName: 'Jose' },
-  { email: 'kiri@demo.local', displayName: 'Kiri' },
-  { email: 'tincho@demo.local', displayName: 'Tincho' },
-];
-
-const DEMO_GROUPS: { name: string; members: [string, Role][] }[] = [
-  {
-    name: 'Los de siempre',
-    members: [
-      ['jose@demo.local', 'admin'],
-      ['kiri@demo.local', 'member'],
-      ['tincho@demo.local', 'member'],
-    ],
-  },
-];
+import { DEMO_GROUPS, DEMO_PASSWORD, DEMO_USERS, type Store } from '@pa-cuando/domain';
 
 /** Crea los datos demo si la base no los tiene. Devuelve false si ya existían. */
 export function seedDemo(store: Store): boolean {
