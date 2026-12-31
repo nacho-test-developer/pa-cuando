@@ -5,6 +5,8 @@ import 'framework7/css/bundle';
 import 'framework7-icons/css/framework7-icons.css';
 import './app.css';
 import App from './App.svelte';
+// Se carga al inicio para no perder el aviso de instalación del navegador.
+import './lib/install.svelte.ts';
 
 Framework7.use(Framework7Svelte);
 

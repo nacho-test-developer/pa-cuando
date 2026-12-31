@@ -2,6 +2,7 @@
   import { Block, BlockFooter, Button, Icon, List, ListInput, Page } from 'framework7-svelte';
   import type { User } from '@pa-cuando/domain';
   import Avatar from '../components/Avatar.svelte';
+  import InstallButton from '../components/InstallButton.svelte';
   import { api, errorMessage, session } from '../lib/api.svelte.ts';
 
   const demoUsers = ['Jose', 'Kiri', 'Tincho'];
@@ -75,6 +76,8 @@
       <Button fill round large type="submit" preloader {loading} disabled={loading}>Entrar</Button>
     </Block>
   </form>
+
+  <InstallButton />
 
   <Block class="chip-row justify-content-center">
     {#each demoUsers as name (name)}

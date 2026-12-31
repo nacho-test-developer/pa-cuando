@@ -116,9 +116,39 @@
   margin-top: 8px;
 }
 
+/* El login ocupa la pantalla desde arriba en lugar de centrarse. */
+.login-screen-page .page-content {
+  height: 100%;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: var(--f7-safe-area-bottom);
+}
+
 .login-hero {
-  padding: 48px 24px 56px;
+  padding: calc(48px + var(--f7-safe-area-top)) 24px 56px;
   text-align: center;
+}
+
+/* Con pantalla completa en iOS la hora es blanca: necesita un fondo de color. */
+html.device-full-viewport body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 20000;
+  height: env(safe-area-inset-top);
+  background: linear-gradient(90deg, #6c4dd6, #c2418f);
+  pointer-events: none;
+}
+
+/* La cabecera del login ya llega hasta arriba. */
+html.device-full-viewport body:has(.login-hero)::after {
+  display: none;
+}
+
+.meeting-chat .messages {
+  background: transparent;
 }
 
 .login-hero .icon {

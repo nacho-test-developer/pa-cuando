@@ -23,6 +23,7 @@
   import Avatar from '../components/Avatar.svelte';
   import DateBadge from '../components/DateBadge.svelte';
   import EmptyState from '../components/EmptyState.svelte';
+  import InstallButton from '../components/InstallButton.svelte';
   import Status from '../components/Status.svelte';
   import { api, errorMessage, session } from '../lib/api.svelte.ts';
   import { daysUntil, formatDate } from '../lib/format.ts';
@@ -228,6 +229,7 @@
         <EmptyState icon="archivebox" text="Todavía no hay historial." />
       {/if}
     {/if}
+    <InstallButton />
     <!-- Deja espacio para que el botón flotante no tape la última fila. -->
     <div style:height="88px"></div>
   {:else if loaded}

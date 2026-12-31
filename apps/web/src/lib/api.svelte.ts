@@ -6,6 +6,16 @@ export const session = $state<{ user: User | null; ready: boolean; expired: bool
   expired: false,
 });
 
+export class ApiError extends Error {
+  /** 0 cuando no se pudo llegar al servidor. */
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
+
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let response: Response;
   try {
@@ -15,7 +25,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new Error('No se pudo conectar con el servidor');
+    throw new ApiError('No se pudo conectar con el servidor', 0);
   }
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => null);
@@ -24,7 +34,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
       session.user = null;
       session.expired = true;
     }
-    throw new Error(data?.message ?? 'No se pudo conectar con el servidor');
+    throw new ApiError(data?.message ?? 'No se pudo conectar con el servidor', response.status);
   }
   return data as T;
 }

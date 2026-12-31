@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { App, View } from 'framework7-svelte';
+  import { App, Page, View } from 'framework7-svelte';
   import type { User } from '@pa-cuando/domain';
   import Status from './components/Status.svelte';
-  import { api, session } from './lib/api.svelte.ts';
+  import { api, ApiError, errorMessage, session } from './lib/api.svelte.ts';
+  import { toast } from './lib/toast.ts';
   import Home from './pages/Home.svelte';
   import Login from './pages/Login.svelte';
   import MeetingPage from './pages/Meeting.svelte';
@@ -14,6 +15,8 @@
     theme: 'auto',
     darkMode: 'auto',
     colors: { primary: '#6c4dd6' },
+    // En desarrollo no se registra para no servir archivos viejos.
+    serviceWorker: import.meta.env.PROD ? { path: '/sw.js', scope: '/' } : {},
     routes: [
       { path: '/', component: Home },
       { path: '/groups/:groupId/new', component: NewProposal },
@@ -22,15 +25,37 @@
     ],
   };
 
-  api<User>('/auth/me')
-    .then((user) => (session.user = user))
-    .catch(() => {})
-    .finally(() => (session.ready = true));
+  let connectionError = $state('');
+
+  async function start() {
+    connectionError = '';
+    session.ready = false;
+    try {
+      session.user = await api<User>('/auth/me');
+      session.ready = true;
+    } catch (cause) {
+      // Sin conexión no se sabe si hay sesión: no se muestra el login.
+      if (cause instanceof ApiError && cause.status === 401) session.ready = true;
+      else connectionError = errorMessage(cause);
+    }
+  }
+
+  start();
 </script>
+
+<svelte:window
+  onoffline={() => toast('Sin conexión')}
+  ononline={() => {
+    if (connectionError) start();
+    else toast('Conexión recuperada');
+  }}
+/>
 
 <App {...f7params}>
   {#if !session.ready}
-    <Status loading />
+    <Page>
+      <Status loading={!connectionError} error={connectionError} onRetry={start} />
+    </Page>
   {:else if session.user}
     <View main url="/" browserHistory browserHistorySeparator="#!" />
   {:else}
