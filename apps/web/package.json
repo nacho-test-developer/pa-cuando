@@ -1,0 +1,22 @@
+{
+  "name": "@pa-cuando/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@pa-cuando/domain": "^0.1.0",
+    "framework7": "^9.5.0",
+    "framework7-icons": "^5.0.5",
+    "framework7-svelte": "^9.5.0",
+    "svelte": "^5.64.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte-check": "^4.8.2"
+  }
+}

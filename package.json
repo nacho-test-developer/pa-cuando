@@ -1,0 +1,36 @@
+{
+  "name": "pa-cuando",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w @pa-cuando/api\" \"npm run dev -w @pa-cuando/web\"",
+    "build": "npm run build -w @pa-cuando/web",
+    "start": "npm run start -w @pa-cuando/api",
+    "seed": "npm run seed -w @pa-cuando/db",
+    "seed:reset": "npm run seed -w @pa-cuando/db -- --reset",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @pa-cuando/web",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.25.0",
+    "globals": "^17.15.1",
+    "tsx": "^4.23.18",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
